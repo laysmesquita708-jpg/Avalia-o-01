@@ -1,0 +1,107 @@
+import java.util.Scanner;
+import java.util.Locale;
+
+/**
+ * Atividade 01: Algoritmo para cálculo de médias escolares.
+ * Recebe 8 notas anuais e calcula as médias bimestrais, semestrais e final.
+ */
+public class SchoolGradingSystem {
+
+    public static void main(String[] args) {
+        // Define o local para que o Scanner aceite vírgula como separador decimal
+        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);
+
+        System.out.println("==================================================");
+        System.out.println("  SIMULADOR DE SISTEMA DE NOTAS ESCOLAR (JAVA)  ");
+        System.out.println("==================================================");
+        System.out.println("Por favor, digite as 8 notas anuais (use ponto ou vírgula como separador decimal):");
+
+        // Array para armazenar as 8 notas
+        double[] notas = new double[8];
+
+        // -------------------------
+        // 1. RECEBIMENTO DAS NOTAS
+        // -------------------------
+        try {
+            for (int i = 0; i < 8; i++) {
+                // O loop de i=0 a i=7 corresponde às notas 1 a 8.
+                System.out.printf("Digite a Nota %d (ex: 7.5): ", i + 1);
+                // Verifica se a entrada é um número double
+                if (scanner.hasNextDouble()) {
+                    notas[i] = scanner.nextDouble();
+                    if (notas[i] < 0 || notas[i] > 10) {
+                        System.out.println("Atenção: A nota deve estar entre 0 e 10. Por favor, redigite.");
+                        i--; // Volta para a iteração anterior para pedir a nota novamente
+                    }
+                } else {
+                    System.out.println("Erro: Entrada inválida. Por favor, digite um número.");
+                    scanner.next(); // Limpa a entrada inválida
+                    i--; // Volta para a iteração anterior
+                }
+            }
+
+            // ---------------------------------
+            // 2. CÁLCULO DAS MÉDIAS BIMESTRAIS
+            // ---------------------------------
+
+            // Primeiro Bimestre: Notas 1 e 2
+            double mediaB1 = (notas[0] + notas[1]) / 2.0;
+
+            // Segundo Bimestre: Notas 3 e 4
+            double mediaB2 = (notas[2] + notas[3]) / 2.0;
+
+            // Terceiro Bimestre: Notas 5 e 6
+            double mediaB3 = (notas[4] + notas[5]) / 2.0;
+
+            // Quarto Bimestre: Notas 7 e 8
+            double mediaB4 = (notas[6] + notas[7]) / 2.0;
+
+            // ---------------------------------
+            // 3. CÁLCULO DAS MÉDIAS SEMESTRAIS
+            // ---------------------------------
+
+            // Primeiro Semestre: Média B1 e Média B2
+            double mediaS1 = (mediaB1 + mediaB2) / 2.0;
+
+            // Segundo Semestre: Média B3 e Média B4
+            double mediaS2 = (mediaB3 + mediaB4) / 2.0;
+
+            // ---------------------------------
+            // 4. CÁLCULO DA MÉDIA FINAL
+            // ---------------------------------
+
+            // Média Final: Média S1 e Média S2
+            double mediaFinal = (mediaS1 + mediaS2) / 2.0;
+
+            // ---------------------------------
+            // 5. APRESENTAÇÃO DOS RESULTADOS
+            // ---------------------------------
+            System.out.println("\n==================================================");
+            System.out.println("                RESULTADOS FINAIS                 ");
+            System.out.println("==================================================");
+
+            // Resultados do Primeiro Semestre
+            System.out.printf("1º Bimestre: %.1f\n", mediaB1);
+            System.out.printf("2º Bimestre: %.1f\n", mediaB2);
+            System.out.println("--------------------------------------------------");
+            System.out.printf("1º Semestre: %.1f\n", mediaS1);
+
+            System.out.println("\n--------------------------------------------------");
+            
+            // Resultados do Segundo Semestre
+            System.out.printf("3º Bimestre: %.1f\n", mediaB3);
+            System.out.printf("4º Bimestre: %.1f\n", mediaB4);
+            System.out.println("--------------------------------------------------");
+            System.out.printf("2º Semestre: %.1f\n", mediaS2);
+
+            System.out.println("\n==================================================");
+            System.out.printf("MÉDIA FINAL ANUAL: %.1f\n", mediaFinal);
+            System.out.println("==================================================");
+
+        } catch (Exception e) {
+            System.err.println("Ocorreu um erro durante a execução do programa: " + e.getMessage());
+        } finally {
+            scanner.close();
+        }
+    }
+}
