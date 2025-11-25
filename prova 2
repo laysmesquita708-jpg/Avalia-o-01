@@ -1,0 +1,69 @@
+import java.util.Scanner;
+import java.util.Locale;
+
+/**
+ * Atividade 02: Algoritmo para conversão de temperatura de Celsius para Fahrenheit e Kelvin.
+ */
+public class TemperatureConverter {
+
+    public static void main(String[] args) {
+        // Define o local para que o Scanner aceite ponto ou vírgula como separador decimal
+        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);
+        double celsius = 0;
+
+        System.out.println("==================================================");
+        System.out.println("     CONVERSOR DE TEMPERATURA (°C para °F e K)    ");
+        System.out.println("==================================================");
+
+        // -------------------------
+        // 1. RECEBIMENTO DA TEMPERATURA EM CELSIUS
+        // -------------------------
+        try {
+            System.out.print("Digite a temperatura em Graus Celsius (°C) (ex: 25.0): ");
+
+            // Verifica se a entrada é um número double
+            if (scanner.hasNextDouble()) {
+                celsius = scanner.nextDouble();
+            } else {
+                System.out.println("Erro: Entrada inválida. Por favor, reinicie e digite um valor numérico.");
+                return; // Encerra o programa em caso de erro de entrada
+            }
+
+            // ---------------------------------
+            // 2. CÁLCULO DAS CONVERSÕES
+            // ---------------------------------
+
+            // Fórmula para Fahrenheit: (°C * 9/5) + 32
+            // Usamos 9.0/5.0 para garantir a divisão de ponto flutuante
+            double fahrenheit = (celsius * 9.0 / 5.0) + 32;
+
+            // Fórmula para Kelvin: °C + 273.15
+            double kelvin = celsius + 273.15;
+
+            // ---------------------------------
+            // 3. APRESENTAÇÃO DOS RESULTADOS
+            // ---------------------------------
+            System.out.println("\n==================================================");
+            System.out.println("                RESULTADOS DA CONVERSÃO             ");
+            System.out.println("==================================================");
+            
+            // Exibe a temperatura original em Celsius
+            System.out.printf("Temperatura em Celsius: %.2f °C\n", celsius);
+            
+            // Exibe a temperatura convertida em Fahrenheit
+            System.out.printf("Temperatura em Fahrenheit: %.2f °F\n", fahrenheit);
+            
+            // Exibe a temperatura convertida em Kelvin
+            System.out.printf("Temperatura em Kelvin: %.2f K\n", kelvin);
+            
+            System.out.println("==================================================");
+            
+            // [Image of Diagrama de conversão de temperatura]
+            
+        } catch (Exception e) {
+            System.err.println("Ocorreu um erro inesperado: " + e.getMessage());
+        } finally {
+            scanner.close();
+        }
+    }
+}
